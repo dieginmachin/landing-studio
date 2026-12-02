@@ -1,0 +1,13 @@
+{
+  "name": "landing-studio",
+  "owner": { "name": "Diego Garza" },
+  "metadata": { "description": "High-motion landing pages and funnels in your product's own brand, built by Claude." },
+  "plugins": [
+    {
+      "name": "landing-studio",
+      "source": "./plugins/landing-studio",
+      "description": "Landing Studio: landing pages and funnels (opt-in, workshop, upsell, thank-you) where every card moves, built from your product's own screens, colors and intro.",
+      "version": "0.3.0"
+    }
+  ]
+}

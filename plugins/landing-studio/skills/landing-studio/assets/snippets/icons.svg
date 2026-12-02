@@ -1,0 +1,27 @@
+<!-- Paste inside <body> once. Stroke icons on a 24 grid, drawn by the .gi tile. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M4 9.5h16M8.5 3.5v3M15.5 3.5v3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M9 11h6M9 14.5h6M9 18h3.5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 7v10M20 7v10"/></symbol>
+  <symbol id="i-fuego" viewBox="0 0 24 24"><path d="M12 3c.6 3.4 5.5 5.7 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4 2.4-5.2.2 1.6 1 2.7 2 3.2-.4-3.4.3-6 1.1-8.5z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+  <symbol id="i-chispa" viewBox="0 0 24 24"><path d="M12 4l1.9 5.1L19 11l-5.1 1.9L12 18l-1.9-5.1L5 11l5.1-1.9z"/></symbol>
+  <symbol id="i-copia" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/></symbol>
+  <symbol id="i-diana" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></symbol>
+  <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20 16l-5-5-8.5 8.5"/></symbol>
+  <symbol id="i-grafica" viewBox="0 0 24 24"><path d="M4 19.5h16M7 16v-4M12 16V8M17 16v-6"/></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M7.5 10l2.5 2-2.5 2M12.5 14.5h4"/></symbol>
+  <symbol id="i-hex" viewBox="0 0 24 24"><path d="M12 3.5l7.5 4.3v8.4L12 20.5l-7.5-4.3V7.8z"/><path d="M12 12v8.5M12 12l7.5-4.2M12 12L4.5 7.8"/></symbol>
+  <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 24 24"><path d="M14.5 4.5a5 5 0 0 0-4.6 6.9L4 17.3V20h2.7l.8-.8v-1.7h1.7l1-1v-1.7h1.7l.9-.9a5 5 0 1 0 1.7-9.4z"/><circle cx="16" cy="8" r="1"/></symbol>
+  <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path d="M7 10v7M7 7v.01M11 17v-7M11 13.2c0-1.9 1.2-3.2 2.9-3.2 1.6 0 2.6 1.1 2.6 3.1V17"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-th" viewBox="0 0 24 24"><path d="M16.5 11.2c-.4-2.6-2.2-4-4.5-4-3 0-4.8 2.3-4.8 4.9s1.7 4.9 4.8 4.9c2.2 0 3.6-1.1 3.6-2.6 0-1.7-1.6-2.4-3.2-2.4-1.5 0-2.6.8-2.6 1.9"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.2"/><circle cx="16.3" cy="7.7" r=".4"/></symbol>
+  <symbol id="i-gente" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="16.5" cy="8" r="2.4"/><path d="M15.5 13.2c2.5-.3 4.4 1.2 5 4"/></symbol>
+</svg>

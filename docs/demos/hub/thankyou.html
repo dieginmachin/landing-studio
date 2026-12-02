@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu lugar está confirmado</title>
+<meta name="description" content="Ya estás en la lista de espera del Módulo 1 del Hub de Contenido. Esto es lo que sigue.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f3;--card:#fff;--suave:#f3f6f7;--text:#0c1f26;--muted:#4f5d62;--dim:#687980;--line2:rgba(12,31,38,.14);
+  --acc:#0f6079;--acc-bg:#e2eff3;--crema:#fbf5ea;--cta:#0c1f26;--on-cta:#fff;--bien:#14734e;--bien-bg:#def4ea;
+  --sh:0 1px 2px rgba(12,31,38,.04),0 14px 34px -18px rgba(12,31,38,.2);
+  --lift:0 2px 6px rgba(12,31,38,.08),0 40px 80px -30px rgba(12,31,38,.45);
+  --ease:cubic-bezier(.22,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1);
+  --sans:"Figtree",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--display:"Fraunces",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b161a;--card:#13232a;--suave:#192c34;--text:#eaf3f5;--muted:#a9bac0;--dim:#8497a0;--line2:rgba(255,255,255,.13);--acc:#56b4cf;--acc-bg:rgba(86,180,207,.14);--cta:#eaf3f5;--on-cta:#0b161a;--bien:#5fd6a5;--bien-bg:rgba(60,200,140,.15);--sh:0 1px 2px rgba(0,0,0,.3),0 16px 36px -18px rgba(0,0,0,.6);--lift:0 2px 6px rgba(0,0,0,.3),0 40px 80px -30px rgba(0,0,0,.8)}}
+:root[data-theme="dark"]{--bg:#0b161a;--card:#13232a;--suave:#192c34;--text:#eaf3f5;--muted:#a9bac0;--dim:#8497a0;--line2:rgba(255,255,255,.13);--acc:#56b4cf;--acc-bg:rgba(86,180,207,.14);--cta:#eaf3f5;--on-cta:#0b161a;--bien:#5fd6a5;--bien-bg:rgba(60,200,140,.15);--sh:0 1px 2px rgba(0,0,0,.3),0 16px 36px -18px rgba(0,0,0,.6);--lift:0 2px 6px rgba(0,0,0,.3),0 40px 80px -30px rgba(0,0,0,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.disp{font-family:var(--display);font-weight:800;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 144;letter-spacing:-.035em;line-height:.95}
+mark.ph{background:#ffe866;color:#3a2f00;border-radius:6px;padding:0 .3em}
+.gi{--s:1em;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:28%;position:relative;vertical-align:-.16em;flex:none;background:var(--g,linear-gradient(145deg,#2a8fae,#0b3644));box-shadow:inset 0 2px 2px rgba(255,255,255,.5),inset 0 -3px 5px rgba(0,0,0,.22),0 6px 14px -4px rgba(4,26,34,.45)}
+.gi::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 80% at 28% 10%,rgba(255,255,255,.65),rgba(255,255,255,.08) 45%,transparent 60%);pointer-events:none}
+.gi svg{width:58%;height:58%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));position:relative;z-index:1}
+.gi.li{--g:linear-gradient(145deg,#4c9df0,#124e9a)}.gi.ig{--g:linear-gradient(145deg,#ffb36b,#e8427c 55%,#8a3ae0)}.gi.fuego{--g:linear-gradient(145deg,#ffcf70,#f2622f)}.gi.ok{--g:linear-gradient(145deg,#6be3a9,#11865a)}
+.gi.oro{--g:linear-gradient(145deg,#ffe48a,#e3a417)}.gi.oro svg{stroke:#5a3b00}.gi.papel{--g:linear-gradient(145deg,#fff,#d9e6ea)}.gi.papel svg{stroke:#0f6079}.gi.lila{--g:linear-gradient(145deg,#c9b8ff,#7a5cf0)}.gi.x{--g:linear-gradient(145deg,#4a5a61,#0c1f26)}
+.gi.app{background:none;box-shadow:none}.gi.app::after{display:none}.gi.app svg{width:100%;height:100%;stroke:none;filter:none}
+@keyframes sube{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fade{to{opacity:1}}
+@keyframes flota{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -20px;rotate:6deg}}
+@keyframes late{50%{transform:scale(1.08) rotate(-4deg)}}
+
+/* ============ HERO ============ */
+.cielo{position:relative;min-height:88svh;color:#fff;overflow:hidden;background:linear-gradient(180deg,#041a22 0%,#082f3c 30%,#165468 60%,#5d97a8 86%,#a9cdd6 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 16px 110px}
+.cielo .sol{position:absolute;left:50%;bottom:-70vh;width:160vw;height:120vh;margin-left:-80vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,214,.95) 0%,rgba(244,205,170,.5) 24%,rgba(134,176,188,.4) 50%,transparent 72%);filter:blur(10px);transform:translateY(30vh);animation:solsube 2.2s cubic-bezier(.2,.7,.2,1) forwards;pointer-events:none}
+@keyframes solsube{to{transform:none}}
+.grano{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px max(16px,calc((100% - 1180px)/2))}
+.logo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:#fff;text-decoration:none}
+.logo .gi{--s:32px}
+.obj{position:absolute;z-index:1;pointer-events:none;opacity:0;animation:fade 1s ease forwards}
+.obj>span{display:block;width:100%;height:100%;animation:flota 9s ease-in-out infinite}
+.obj .gi{--s:100%;width:100%;height:100%;transform:rotate(var(--r,8deg))}
+.obj.o1{left:7%;top:24%;width:100px;height:100px;filter:blur(2px);animation-delay:.8s}
+.obj.o2{right:8%;top:18%;width:80px;height:80px;filter:blur(4px);animation-delay:1s}
+.obj.o3{right:12%;bottom:18%;width:110px;height:110px;filter:blur(2.5px);animation-delay:1.2s}
+.obj.o4{left:12%;bottom:16%;width:66px;height:66px;filter:blur(5px);animation-delay:1.4s}
+.obj.o2>span{animation-duration:11s;animation-delay:-3s}.obj.o3>span{animation-delay:-5s}
+.sello{position:relative;z-index:2;width:120px;height:120px;opacity:0;transform:scale(.3) rotate(-30deg);animation:sello .9s var(--spring) .3s forwards}
+.sello .gi{--s:120px}
+.sello .gi svg{stroke-width:2.6}
+@keyframes sello{to{opacity:1;transform:none}}
+.sello .aro{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0;animation:aro 1s ease-out .7s forwards}
+.sello .aro.dos{animation-delay:.85s;border-color:rgba(255,255,255,.45)}
+@keyframes aro{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
+.sello .check path{stroke-dasharray:30;stroke-dashoffset:30;animation:traza .5s ease-out .8s forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+.cielo h1{position:relative;z-index:2;margin-top:28px;font-size:clamp(48px,7.6vw,110px);font-weight:500;letter-spacing:-.045em;line-height:1.02;max-width:14ch;display:flex;flex-wrap:wrap;justify-content:center}
+.cielo h1 .l{display:inline-block;white-space:pre;opacity:0;transform:translateY(46px);filter:blur(10px);animation:sube .8s var(--ease) forwards}
+.cielo .sub{position:relative;z-index:2;margin-top:18px;font-size:clamp(18px,1.8vw,22px);color:rgba(255,255,255,.88);opacity:0;transform:translateY(16px);animation:sube .8s var(--ease) 1.9s forwards;max-width:560px}
+.correo{position:relative;z-index:2;margin-top:26px;display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:15px;font-weight:600;opacity:0;transform:translateY(16px);animation:sube .8s var(--ease) 2.2s forwards}
+.correo .gi{--s:34px}
+.correo .sobre{animation:late 1.6s ease-in-out 3s infinite}
+.confeti{position:fixed;z-index:20;width:9px;height:13px;border-radius:2px;pointer-events:none;animation:confeti 1.7s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes confeti{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--dr));opacity:0}}
+
+/* ============ NEXT STEPS ============ */
+section{padding:96px 0}
+.cab{max-width:760px;margin-inline:auto;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-bg)}
+.cab h2{font-size:clamp(44px,6vw,82px);margin-top:14px}
+.cab h2 .gi{--s:.78em;vertical-align:-.06em}
+.cab p{margin-top:16px;font-size:19px;color:var(--muted)}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:50px}
+.paso{position:relative;background:var(--card);border-radius:28px;box-shadow:var(--sh);overflow:hidden;opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.paso.in{opacity:1;transform:none}
+.paso:nth-child(2){transition-delay:.12s}.paso:nth-child(3){transition-delay:.24s}
+.paso .num{position:absolute;left:18px;top:16px;z-index:2;width:32px;height:32px;border-radius:50%;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;font-size:14px;font-weight:700}
+.paso .vis{position:relative;height:220px;background:var(--suave);overflow:hidden}
+.paso .txt{padding:22px 26px 26px}
+.paso h3{font-size:23px;font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.paso p{margin-top:8px;color:var(--muted);font-size:15.5px}
+.paso a.ir{display:inline-flex;align-items:center;gap:8px;margin-top:14px;height:44px;padding:0 18px;border-radius:999px;background:var(--cta);color:var(--on-cta);font-size:15px;font-weight:600;text-decoration:none;transition:transform .3s var(--spring)}
+.paso a.ir:hover{transform:translateY(-2px)}
+.paso a.ir svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* inbox */
+.inbox{position:absolute;inset:22px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.mail{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);box-shadow:var(--sh);font-size:13px;transition:transform .6s var(--spring),opacity .4s}
+.mail i{width:28px;height:28px;border-radius:50%;flex:none;background:#d9e6ea}
+.mail b{display:block;font-size:13px}
+.mail span{color:var(--muted);font-size:12px}
+.mail.nuevo{border:2px solid var(--acc);transform:translateY(-60px);opacity:0}
+.mail.nuevo.ve{transform:none;opacity:1}
+.mail.nuevo i{background:none}
+.mail.nuevo .gi{--s:28px}
+.mail .pt{margin-left:auto;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+/* mini app */
+.miniapp{position:absolute;inset:18px;border-radius:16px;background:linear-gradient(180deg,#082f3c,#1d5f74 60%,#86b0bc);padding:12px;overflow:hidden}
+.miniapp .h{color:#fff;font-size:18px;font-weight:500;letter-spacing:-.02em}
+.miniapp .hoja{margin-top:8px;border-radius:12px;background:#fff;padding:10px 12px;color:#0c1f26;font-size:11.5px;line-height:1.45;height:118px;position:relative}
+.miniapp .txtp{display:block;min-height:50px}
+.miniapp .bts{position:absolute;left:12px;bottom:10px;display:flex;gap:6px}
+.miniapp .bt{padding:5px 10px;border-radius:999px;background:#f3f6f7;font-size:10.5px;font-weight:600;transition:background .3s,color .3s,transform .2s}
+.miniapp .bt.n{background:#0c1f26;color:#fff}
+.miniapp .bt.v{background:#11865a;color:#fff}
+.miniapp .bt.p{transform:scale(.9)}
+/* paths */
+.caminos{position:absolute;inset:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.camino{border-radius:16px;background:var(--card);box-shadow:var(--sh);padding:14px 12px;text-align:center;transition:transform .5s var(--spring),box-shadow .4s}
+.camino .gi{--s:40px}
+.camino b{display:block;margin-top:8px;font-size:13px;line-height:1.2}
+.camino span{display:block;margin-top:4px;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.camino.on{transform:translateY(-8px) scale(1.04);box-shadow:0 0 0 3px var(--acc),var(--lift)}
+
+/* ============ OFFERS ============ */
+.ofertas{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:50px}
+.prog{position:relative;overflow:hidden;border-radius:34px;color:#fff;background:linear-gradient(170deg,#041a22 0%,#0b3644 40%,#1d5f74 75%,#5d97a8 100%);padding:36px;box-shadow:var(--lift)}
+.prog::before{content:"";position:absolute;left:50%;bottom:-55%;width:130%;height:90%;margin-left:-65%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,214,.7),rgba(244,205,170,.22) 35%,transparent 70%);filter:blur(10px);pointer-events:none}
+.prog>*{position:relative}
+.chipm{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:14px;font-weight:600}
+.chipm .gi{--s:22px}
+.prog h3{font-size:clamp(36px,4.2vw,58px);margin-top:20px;color:var(--crema);max-width:12ch}
+.prog h3 .gi{--s:.78em;vertical-align:-.06em}
+.sems{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.sems span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 7px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:600;transition:background .3s,transform .4s var(--spring)}
+.sems span .gi{--s:22px}
+.sems span.on{background:rgba(255,255,255,.26);transform:translateY(-3px)}
+.bono{display:flex;align-items:center;gap:12px;margin-top:20px;padding:12px 16px 12px 12px;border-radius:20px;background:linear-gradient(120deg,rgba(255,217,120,.22),rgba(255,217,120,.06));border:1px solid rgba(255,217,120,.4)}
+.bono .gi{--s:40px;animation:late 2s ease-in-out infinite}
+.bono b{display:block;font-size:15.5px}
+.bono span{font-size:13.5px;color:rgba(255,255,255,.8)}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2)}
+.precio{font-size:48px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.precio small{display:block;font-size:14px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.78);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:999px;background:#fff;color:#0c1f26;font-weight:600;font-size:17px;text-decoration:none;transition:transform .3s var(--spring)}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.prog .icono{position:absolute;right:28px;top:26px;width:86px;height:86px;rotate:10deg;animation:flota 8s ease-in-out infinite}
+.prog .icono svg{width:100%;height:100%;filter:drop-shadow(0 24px 34px rgba(2,20,28,.5))}
+.solo{border-radius:34px;background:var(--card);box-shadow:var(--lift);padding:30px;display:flex;flex-direction:column}
+.solo .c2{display:flex;align-items:center;gap:12px}
+.solo .c2 .gi{--s:52px}
+.solo small{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.solo h3{font-size:26px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.solo .p2{margin-top:18px;font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.solo .p2 span{display:block;font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:6px}
+.solo .term{margin-top:16px;flex:1;border-radius:14px;background:#0c1f26;color:#cfe9f1;padding:12px 14px;font:500 12.5px/1.6 ui-monospace,Menlo,monospace;min-height:100px}
+.solo .term b{color:#5fe0a8;font-weight:600}
+.solo a{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;height:52px;border-radius:999px;background:var(--cta);color:var(--on-cta);font-weight:600;text-decoration:none;transition:transform .3s var(--spring)}
+.solo a:hover{transform:translateY(-2px)}
+.solo a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.teaser{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;padding:16px;border-radius:22px;border:1px dashed var(--line2);color:var(--muted);font-size:15px;font-weight:600}
+.teaser .gi{--s:34px}
+.teaser i{width:8px;height:8px;border-radius:50%;background:#e3a417;animation:late 1s infinite}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+footer{padding:10px 0 50px;text-align:center;color:var(--dim);font-size:14px}
+
+@media (max-width:900px){.pasos,.ofertas{grid-template-columns:minmax(0,1fr)}.obj.o1{left:-12px}.obj.o3{right:-12px}}
+@media (max-width:600px){body{font-size:16px}section{padding:70px 0}.obj.o1{width:66px;height:66px;top:14%}.obj.o2{width:50px;height:50px;top:12%}.obj.o3{width:72px;height:72px;bottom:10%}.obj.o4{display:none}.prog{padding:26px 20px;border-radius:28px}.prog .icono{width:60px;height:60px;top:20px;right:18px}.precio{font-size:40px}.pie .btn{width:100%}.solo{border-radius:28px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+.mxn{font-size:.38em;font-weight:600;letter-spacing:.02em;opacity:.75;margin-left:.15em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></symbol>
+  <symbol id="i-sobre" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-fuego" viewBox="0 0 24 24"><path d="M12 3c.6 3.4 5.5 5.7 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4 2.4-5.2.2 1.6 1 2.7 2 3.2-.4-3.4.3-6 1.1-8.5z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 7v10M20 7v10"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path d="M7 10v7M7 7v.01M11 17v-7M11 13.2c0-1.9 1.2-3.2 2.9-3.2 1.6 0 2.6 1.1 2.6 3.1V17"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="4"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="i-diana" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M4 9.5h16M8.5 3.5v3M15.5 3.5v3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M9 11h6M9 14.5h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/></symbol>
+  <symbol id="i-grafica" viewBox="0 0 24 24"><path d="M4 19.5h16M7 16v-4M12 16V8M17 16v-6"/></symbol>
+  <symbol id="i-regalo" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-3.5-5-1s3.5 1 5 1zM12 9c1.5-3 5-3.5 5-1s-3.5 1-5 1z"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1zM16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="cielo">
+  <div class="sol"></div><div class="grano"></div>
+  <div class="obj o1"><span><span class="gi app" style="--r:-12deg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<clipPath id="c1petroleo"><rect x="36" y="36" width="440" height="440" rx="112"/></clipPath>
+<linearGradient id="b1petroleo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3644"/><stop offset="1" stop-color="#12647d"/></linearGradient>
+<linearGradient id="l1petroleo" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f0f9fb"/><stop offset="1" stop-color="#a5d2de"/></linearGradient>
+<radialGradient id="g1petroleo" cx=".26" cy=".14" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="r1petroleo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+<filter id="s1petroleo" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b3644" flood-opacity=".32"/></filter></defs>
+<g filter="url(#s1petroleo)"><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#b1petroleo)"/></g>
+<g clip-path="url(#c1petroleo)"><ellipse cx="250" cy="262" rx="222" ry="206" transform="rotate(-20 256 256)" fill="url(#l1petroleo)"/><path d="M126 376C106 292 168 160 250 110c32-20 56 4 48 46-16 82-64 186-108 238-24 28-58 16-64-18z" fill="url(#b1petroleo)"/><path d="M356 92c70 18 122 110 118 214l4 180h-84c-44-58-80-150-74-250 4-74 14-140 36-144z" fill="url(#b1petroleo)"/><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#g1petroleo)"/></g>
+<rect x="38" y="38" width="436" height="436" rx="110" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg></span></span></div>
+  <div class="obj o2"><span><span class="gi fuego" style="--r:14deg"><svg><use href="#i-fuego"/></svg></span></span></div>
+  <div class="obj o3"><span><span class="gi papel" style="--r:-8deg"><svg><use href="#i-car"/></svg></span></span></div>
+  <div class="obj o4"><span><span class="gi li" style="--r:16deg"><svg><use href="#i-li"/></svg></span></span></div>
+  <div class="top"><a class="logo" href="#"><span class="gi app"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<clipPath id="c1petroleo"><rect x="36" y="36" width="440" height="440" rx="112"/></clipPath>
+<linearGradient id="b1petroleo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3644"/><stop offset="1" stop-color="#12647d"/></linearGradient>
+<linearGradient id="l1petroleo" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f0f9fb"/><stop offset="1" stop-color="#a5d2de"/></linearGradient>
+<radialGradient id="g1petroleo" cx=".26" cy=".14" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="r1petroleo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+<filter id="s1petroleo" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b3644" flood-opacity=".32"/></filter></defs>
+<g filter="url(#s1petroleo)"><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#b1petroleo)"/></g>
+<g clip-path="url(#c1petroleo)"><ellipse cx="250" cy="262" rx="222" ry="206" transform="rotate(-20 256 256)" fill="url(#l1petroleo)"/><path d="M126 376C106 292 168 160 250 110c32-20 56 4 48 46-16 82-64 186-108 238-24 28-58 16-64-18z" fill="url(#b1petroleo)"/><path d="M356 92c70 18 122 110 118 214l4 180h-84c-44-58-80-150-74-250 4-74 14-140 36-144z" fill="url(#b1petroleo)"/><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#g1petroleo)"/></g>
+<rect x="38" y="38" width="436" height="436" rx="110" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg></span>Hub de Contenido</a></div>
+  <div class="sello"><span class="gi ok"><svg viewBox="0 0 24 24" class="check"><path d="M6 12.5l4 4 8-9"/></svg></span><div class="aro"></div><div class="aro dos"></div></div>
+  <h1 id="titulo"></h1>
+  <p class="sub">Te llega por correo la fecha del workshop y cómo descargar el Hub. Mientras, esto es lo que sigue.</p>
+  <span class="correo"><span class="gi sobre"><svg><use href="#i-sobre"/></svg></span>Revisa tu correo: ahí está tu acceso</span>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="eyebrow"><i></i>Lo que sigue</span>
+      <h2 class="disp">Tres pasos, <span class="gi ok"><svg><use href="#i-ok"/></svg></span> cero dudas.</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso"><span class="num">1</span><div class="vis"><div class="inbox" id="inbox">
+        <div class="mail nuevo" id="mailNuevo"><i><span class="gi app"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<clipPath id="c1petroleo"><rect x="36" y="36" width="440" height="440" rx="112"/></clipPath>
+<linearGradient id="b1petroleo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3644"/><stop offset="1" stop-color="#12647d"/></linearGradient>
+<linearGradient id="l1petroleo" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f0f9fb"/><stop offset="1" stop-color="#a5d2de"/></linearGradient>
+<radialGradient id="g1petroleo" cx=".26" cy=".14" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="r1petroleo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+<filter id="s1petroleo" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b3644" flood-opacity=".32"/></filter></defs>
+<g filter="url(#s1petroleo)"><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#b1petroleo)"/></g>
+<g clip-path="url(#c1petroleo)"><ellipse cx="250" cy="262" rx="222" ry="206" transform="rotate(-20 256 256)" fill="url(#l1petroleo)"/><path d="M126 376C106 292 168 160 250 110c32-20 56 4 48 46-16 82-64 186-108 238-24 28-58 16-64-18z" fill="url(#b1petroleo)"/><path d="M356 92c70 18 122 110 118 214l4 180h-84c-44-58-80-150-74-250 4-74 14-140 36-144z" fill="url(#b1petroleo)"/><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#g1petroleo)"/></g>
+<rect x="38" y="38" width="436" height="436" rx="110" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg></span></i><div><b>Hub de Contenido</b><span>Tu lugar en el workshop y tu acceso</span></div><span class="pt"></span></div>
+        <div class="mail"><i></i><div><b>Newsletter</b><span>Lo de esta semana</span></div></div>
+        <div class="mail"><i></i><div><b>Factura</b><span>Tu recibo de noviembre</span></div></div>
+      </div></div><div class="txt"><h3>Abre tu correo</h3><p>Te llega tu acceso y la fecha. Si no lo ves, revisa promociones o spam y muévelo a principal.</p></div></div>
+      <div class="paso"><span class="num">2</span><div class="vis"><div class="miniapp"><div class="h">Hoy</div><div class="hoja"><span class="txtp" id="txtp"></span><div class="bts"><span class="bt n" id="btC">Copiar texto</span><span class="bt" id="btP">Ya la publiqué</span></div></div></div></div><div class="txt"><h3>Prepara tu Mac</h3><p>Claude Code con tu sesión, Node, Chrome y las herramientas de Apple. Ten a la mano 2 o 3 textos tuyos y tu logo.</p><a class="ir" href="upsell.html">Ver cómo funciona <svg viewBox="0 0 24 24"><use href="#i-flecha"/></svg></a></div></div>
+      <div class="paso"><span class="num">3</span><div class="vis"><div class="caminos" id="caminos">
+        <div class="camino"><span class="gi oro"><svg><use href="#i-diana"/></svg></span><b>Programa de 6 semanas</b><span>$5,497 MXN</span></div>
+        <div class="camino"><span class="gi app"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<clipPath id="c1petroleo"><rect x="36" y="36" width="440" height="440" rx="112"/></clipPath>
+<linearGradient id="b1petroleo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3644"/><stop offset="1" stop-color="#12647d"/></linearGradient>
+<linearGradient id="l1petroleo" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f0f9fb"/><stop offset="1" stop-color="#a5d2de"/></linearGradient>
+<radialGradient id="g1petroleo" cx=".26" cy=".14" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="r1petroleo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+<filter id="s1petroleo" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b3644" flood-opacity=".32"/></filter></defs>
+<g filter="url(#s1petroleo)"><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#b1petroleo)"/></g>
+<g clip-path="url(#c1petroleo)"><ellipse cx="250" cy="262" rx="222" ry="206" transform="rotate(-20 256 256)" fill="url(#l1petroleo)"/><path d="M126 376C106 292 168 160 250 110c32-20 56 4 48 46-16 82-64 186-108 238-24 28-58 16-64-18z" fill="url(#b1petroleo)"/><path d="M356 92c70 18 122 110 118 214l4 180h-84c-44-58-80-150-74-250 4-74 14-140 36-144z" fill="url(#b1petroleo)"/><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#g1petroleo)"/></g>
+<rect x="38" y="38" width="436" height="436" rx="110" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg></span><b>Solo el Hub</b><span>$1,999 MXN</span></div>
+      </div></div><div class="txt"><h3>Elige tu camino</h3><p>El programa completo con el Hub, o solo la app con setup DIY.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px" id="caminos-sec">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="eyebrow"><i></i>Cuando quieras ir más lejos</span>
+      <h2 class="disp">El siguiente paso.</h2>
+    </div>
+    <div class="ofertas">
+      <div class="prog rv" id="prog">
+        <div class="icono"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<clipPath id="c1petroleo"><rect x="36" y="36" width="440" height="440" rx="112"/></clipPath>
+<linearGradient id="b1petroleo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3644"/><stop offset="1" stop-color="#12647d"/></linearGradient>
+<linearGradient id="l1petroleo" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f0f9fb"/><stop offset="1" stop-color="#a5d2de"/></linearGradient>
+<radialGradient id="g1petroleo" cx=".26" cy=".14" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="r1petroleo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+<filter id="s1petroleo" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b3644" flood-opacity=".32"/></filter></defs>
+<g filter="url(#s1petroleo)"><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#b1petroleo)"/></g>
+<g clip-path="url(#c1petroleo)"><ellipse cx="250" cy="262" rx="222" ry="206" transform="rotate(-20 256 256)" fill="url(#l1petroleo)"/><path d="M126 376C106 292 168 160 250 110c32-20 56 4 48 46-16 82-64 186-108 238-24 28-58 16-64-18z" fill="url(#b1petroleo)"/><path d="M356 92c70 18 122 110 118 214l4 180h-84c-44-58-80-150-74-250 4-74 14-140 36-144z" fill="url(#b1petroleo)"/><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#g1petroleo)"/></g>
+<rect x="38" y="38" width="436" height="436" rx="110" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg></div>
+        <span class="chipm"><span class="gi ok"><svg><use href="#i-ok"/></svg></span>Módulo 1 · 6 semanas</span>
+        <h3 class="disp">Contenido que te trae <span class="gi oro"><svg><use href="#i-diana"/></svg></span> clientes.</h3>
+        <div class="sems" id="sems">
+          <span><span class="gi"><svg><use href="#i-diana"/></svg></span>Tu cliente y tu voz</span>
+          <span><span class="gi papel"><svg><use href="#i-cal"/></svg></span>Tu plan semanal</span>
+          <span><span class="gi li"><svg><use href="#i-doc"/></svg></span>Posts que abren conversación</span>
+          <span><span class="gi ig"><svg><use href="#i-car"/></svg></span>Visuales en tu marca</span>
+          <span><span class="gi ok"><svg><use href="#i-chat"/></svg></span>De comentario a cliente</span>
+          <span><span class="gi fuego"><svg><use href="#i-grafica"/></svg></span>Tus cifras y tu sistema</span>
+        </div>
+        <div class="bono"><span class="gi oro"><svg><use href="#i-regalo"/></svg></span><div><b>Regalo al terminar: Outreach por DM</b><span>A 10,000 prospectos ideales al mes. Curso aparte con setup individual.</span></div></div>
+        <div class="pie">
+          <div class="precio">$5,497<span class="mxn">MXN</span><small>Incluye el Hub de Contenido</small></div>
+          <a class="btn" href="upsell.html">Ver el programa <svg viewBox="0 0 24 24"><use href="#i-flecha"/></svg></a>
+        </div>
+      </div>
+      <div class="solo rv">
+        <div class="c2"><span class="gi app"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<clipPath id="c1petroleo"><rect x="36" y="36" width="440" height="440" rx="112"/></clipPath>
+<linearGradient id="b1petroleo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3644"/><stop offset="1" stop-color="#12647d"/></linearGradient>
+<linearGradient id="l1petroleo" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#f0f9fb"/><stop offset="1" stop-color="#a5d2de"/></linearGradient>
+<radialGradient id="g1petroleo" cx=".26" cy=".14" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="r1petroleo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+<filter id="s1petroleo" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b3644" flood-opacity=".32"/></filter></defs>
+<g filter="url(#s1petroleo)"><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#b1petroleo)"/></g>
+<g clip-path="url(#c1petroleo)"><ellipse cx="250" cy="262" rx="222" ry="206" transform="rotate(-20 256 256)" fill="url(#l1petroleo)"/><path d="M126 376C106 292 168 160 250 110c32-20 56 4 48 46-16 82-64 186-108 238-24 28-58 16-64-18z" fill="url(#b1petroleo)"/><path d="M356 92c70 18 122 110 118 214l4 180h-84c-44-58-80-150-74-250 4-74 14-140 36-144z" fill="url(#b1petroleo)"/><rect x="36" y="36" width="440" height="440" rx="112" fill="url(#g1petroleo)"/></g>
+<rect x="38" y="38" width="436" height="436" rx="110" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg></span><div><small>Solo la app</small><h3>Hub de Contenido</h3></div></div>
+        <div class="p2">$1,999<span class="mxn" style="display:inline;margin-top:0;font-size:.38em;color:inherit">MXN</span><span>Setup de instalación DIY · sin sesión de instalación</span></div>
+        <div class="term" id="term"></div>
+        <a href="upsell.html">Ver el Hub <svg viewBox="0 0 24 24"><use href="#i-flecha"/></svg></a>
+      </div>
+    </div>
+    <div class="teaser rv"><span class="gi x"><svg><use href="#i-mega"/></svg></span>Módulo 2 · Anuncios pagados <i></i> Muy pronto</div>
+  </div>
+</section>
+<footer>Hub de Contenido · Hall Of Templates</footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+  var espera=function(ms){return new Promise(function(r){setTimeout(r,ms);});};
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var n='';try{n=(new URLSearchParams(location.search).get('n')||'').trim().slice(0,30);}catch(e){}
+  var txt=n?'¡Tu lugar está confirmado, '+n+'!':'¡Tu lugar está confirmado!';
+  var h=$('#titulo');h.setAttribute('aria-label',txt);txt.split('').forEach(function(ch,i){var s=document.createElement('span');s.className='l';s.textContent=ch;s.style.animationDelay=(1+i*.045)+'s';s.setAttribute('aria-hidden','true');h.appendChild(s);});
+  if(!reduce)setTimeout(function(){var cols=['#11865a','#f2622f','#4c9df0','#ffcf70','#e8427c','#9b86ff','#fff'];for(var k=0;k<80;k++){var c=document.createElement('i');c.className='confeti';c.style.left=(innerWidth/2)+'px';c.style.top=(innerHeight*.28)+'px';c.style.background=cols[k%cols.length];c.style.setProperty('--dx',(Math.random()*innerWidth-innerWidth/2)+'px');c.style.setProperty('--dy',(Math.random()*innerHeight*.7-innerHeight*.1)+'px');c.style.setProperty('--dr',(Math.random()*900-450)+'deg');c.style.animationDelay=(Math.random()*.2)+'s';document.body.appendChild(c);setTimeout(c.remove.bind(c),2100);}},800);
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  $$('.rv,.paso').forEach(function(el){io.observe(el);});
+  function escena(el,fn){var tok=null;new IntersectionObserver(function(es){if(es[0].isIntersecting){if(tok||reduce)return;var me=tok={};(async function(){while(tok===me){await fn(function(){return tok===me;});}})();}else tok=null;},{threshold:.2}).observe(el);}
+
+  escena($('#inbox'),async function(v){var m=$('#mailNuevo');m.classList.remove('ve');await espera(700);if(!v())return;m.classList.add('ve');await espera(2600);});
+  (function(){var t=$('#txtp'),c=$('#btC'),p=$('#btP'),s='Tu primera venta es la arrancada. El correo después de la compra es la parada de pits.';
+    if(reduce){t.textContent=s;return;}
+    escena(t,async function(v){t.textContent='';p.classList.remove('v');p.textContent='Ya la publiqué';var w=s.split(/(\s+)/);for(var k=0;k<w.length;k++){if(!v())return;t.textContent+=w[k];await espera(55);}await espera(500);
+      c.classList.add('p');await espera(160);c.classList.remove('p');c.textContent='Copiado';await espera(900);c.textContent='Copiar texto';p.classList.add('p');await espera(160);p.classList.remove('p');p.classList.add('v');p.textContent='Publicada';await espera(1800);});})();
+  (function(){var cs=$$('#caminos .camino'),k=0;escena($('#caminos'),async function(){cs.forEach(function(c,j){c.classList.toggle('on',j===k);});k=(k+1)%cs.length;await espera(1600);});})();
+  (function(){var ss=$$('#sems span');escena($('#prog'),async function(v){for(var j=0;j<ss.length;j++){if(!v())return;ss.forEach(function(s){s.classList.remove('on');});ss[j].classList.add('on');await espera(900);}ss.forEach(function(s){s.classList.remove('on');});await espera(700);});})();
+  (function(){var t=$('#term'),L=['$ Instalar Hub.command','Revisando Node... <b>listo</b>','Revisando Chrome... <b>listo</b>','Revisando Claude Code... <b>listo</b>','<b>Instalación terminada.</b> Ábrelo desde tu Dock.'];
+    if(reduce){t.innerHTML=L.join('<br>');return;}
+    escena(t,async function(v){t.innerHTML='';for(var j=0;j<L.length;j++){if(!v())return;t.innerHTML+=(j?'<br>':'')+L[j];await espera(650);}await espera(2400);});})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!-- Loader that recreates the product's own welcome. Needs :root vars --ease and --sans, and the product icon at %%ICON%%.
+     When it ends it calls listo(): put the page entrance there (body.listo + frase()). -->
+<style>
+/* ============ LOADER: the Hub's welcome ============ */
+.ld{position:fixed;inset:0;z-index:9999;background:#e4eaec;transition:background .25s}
+.ld .scr{position:absolute;inset:0;background:#041a22;overflow:hidden;clip-path:circle(0 at 50% 100%);animation:ld-abre 1.25s cubic-bezier(.6,0,.2,1) .15s forwards}
+@keyframes ld-abre{to{clip-path:circle(150vmax at 50% 100%)}}
+.ld .cielo{position:absolute;inset:0;background:linear-gradient(180deg,#041a22 0%,#082f3c 32%,#165468 62%,#5d97a8 88%,#a9cdd6 100%);opacity:0;animation:fade 1.6s ease-out .5s forwards}
+@keyframes fade{to{opacity:1}}
+.ld .sol{position:absolute;left:50%;bottom:-62vh;width:150vw;height:120vh;margin-left:-75vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,214,.95) 0%,rgba(244,205,170,.55) 22%,rgba(134,176,188,.5) 48%,rgba(29,95,116,0) 72%);filter:blur(10px);opacity:0;transform:translateY(46vh) scale(.7);animation:ld-sol 2.4s cubic-bezier(.2,.7,.2,1) .55s forwards}
+@keyframes ld-sol{to{opacity:1;transform:none}}
+.grano{position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ld .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.ld .marca{width:118px;height:118px;opacity:0;animation:ld-marca 1.5s linear 1.25s forwards}
+.ld .marca svg{width:100%;height:100%;filter:drop-shadow(0 30px 50px rgba(2,20,28,.5))}
+@keyframes ld-marca{0%{opacity:0;transform:translateY(90px) scale(.5);filter:blur(14px);animation-timing-function:cubic-bezier(.2,.9,.2,1.15)}35%{opacity:1;transform:translateY(90px) scale(1.4);filter:blur(0)}50%{transform:translateY(90px) scale(1.32);animation-timing-function:cubic-bezier(.6,0,.2,1)}100%{opacity:1;transform:translateY(0) scale(.62);filter:blur(0)}}
+.ld .aro{position:absolute;left:50%;top:calc(50% - 128px);width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:2px solid rgba(255,255,255,.7);opacity:0;animation:ld-aro .9s ease-out 1.75s forwards}
+.ld .aro.dos{animation-delay:1.85s;border-color:rgba(255,255,255,.45)}
+@keyframes ld-aro{0%{opacity:.75;transform:scale(.7)}100%{opacity:0;transform:scale(3.6)}}
+.ld .hola{font-size:clamp(78px,11vw,156px);font-weight:500;letter-spacing:-.045em;line-height:1;margin-top:-4px;display:flex}
+.ld .hola span{display:inline-block;opacity:0;transform:translateY(50px);filter:blur(10px);animation:sube .8s var(--ease) forwards}
+@keyframes sube{to{opacity:1;transform:none;filter:blur(0)}}
+.ld .linea{margin-top:22px;font-size:clamp(17px,2vw,22px);color:rgba(255,255,255,.88);opacity:0;transform:translateY(16px);animation:sube .8s var(--ease) 3.15s forwards}
+.ld .barra{margin:26px auto 0;width:180px;height:4px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;opacity:0;animation:fade .4s ease 3.2s forwards}
+.ld .barra b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left;animation:carga .9s cubic-bezier(.6,0,.2,1) 3.3s forwards}
+@keyframes carga{to{transform:none}}
+.ld .saltar{position:absolute;right:22px;top:20px;font:500 13px var(--sans);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;opacity:0;animation:fade .4s ease .8s forwards}
+.ld.out{pointer-events:none;background:transparent}
+.ld.out .scr{animation:none;clip-path:circle(0 at 50% 52%);transition:clip-path 1s cubic-bezier(.7,0,.15,1)}
+.ld.out .centro{opacity:0;transform:scale(1.08);transition:opacity .35s ease-in,transform .5s ease-in}
+html.cargando{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.ld{display:none}}
+
+</style>
+<div class="ld" id="ld" aria-hidden="true">
+  <div class="scr">
+    <div class="cielo"></div><div class="sol"></div><div class="grano"></div>
+    <div class="centro">
+      <div class="marca">%%ICON%%</div>
+      <div class="aro"></div><div class="aro dos"></div>
+      <div class="hola"><span style="animation-delay:2.15s">H</span><span style="animation-delay:2.25s">o</span><span style="animation-delay:2.35s">l</span><span style="animation-delay:2.45s">a</span><span style="animation-delay:2.55s">.</span></div>
+      <p class="linea">Tu pieza de hoy ya está lista.</p>
+      <div class="barra"><b></b></div>
+    </div>
+    <button class="saltar" id="saltar" type="button">Saltar</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var H=document.documentElement,ld=document.getElementById('ld'),$=function(q){return document.querySelector(q);};
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function frase(){} // page entrance hook
+  /* loader */
+  function listo(){H.classList.remove('cargando');document.body.classList.add('listo');frase();}
+  var visto=false;try{visto=sessionStorage.getItem('hub-ld')==='1';}catch(e){}
+  if(visto||reduce){ld.remove();listo();}
+  else{H.classList.add('cargando');var hecho=false;
+    var cerrar=function(){if(hecho)return;hecho=true;try{sessionStorage.setItem('hub-ld','1');}catch(e){}ld.classList.add('out');setTimeout(listo,350);setTimeout(function(){ld.remove();},1200);};
+    var t=setTimeout(cerrar,4600);$('#saltar').addEventListener('click',function(){clearTimeout(t);cerrar();});addEventListener('keydown',function(e){if(e.key==='Escape'){clearTimeout(t);cerrar();}});}
+
+})();
+</script>
